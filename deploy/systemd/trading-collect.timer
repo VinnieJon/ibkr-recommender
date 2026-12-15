@@ -1,0 +1,14 @@
+[Unit]
+Description=Daily collection at 03:30 Europe/Berlin, 04:30 Kyiv (ADR 0011, amended 2026-10-25)
+
+[Timer]
+# Before IBKR's daily server resets, about 06:45-08:45 Kyiv, which failed the broker's step on two
+# mornings in a row at 05:30 (the owner, 2026-10-25). The SEC's day is not yet published at 21:30
+# ET, so a day's filings arrive the next morning. After the upgrades at 03:00 (runbook). The zone is
+# named so the time does not follow the host's.
+OnCalendar=*-*-* 03:30:00 Europe/Berlin
+# A collection missed while the host was down runs at its next boot.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

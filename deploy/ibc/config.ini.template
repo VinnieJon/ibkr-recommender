@@ -1,0 +1,76 @@
+# IBC 3.24.2 — trading-agent, paper only.
+#
+# Only deliberately chosen settings appear here. Every setting left out keeps IBC's
+# own default; the fully annotated 975-line template ships inside IBCLinux-3.24.2.zip
+# as config.ini, and the reasoning for each choice below is in docs/runbook.md.
+#
+# This file holds the account password. Mode 600, owner tagent. It is the ONLY place
+# the password may live: passing it through TWSUSERID/TWSPASSWORD would put it on
+# java's command line, where any user on this shared host could read it from ps.
+
+# --- who -----------------------------------------------------------------------
+# Whatever you use when you pick "Paper Trading" on the gateway's login screen.
+IbLoginId=
+IbPassword=
+
+# TradingMode selects the Paper Trading option on that screen. ADR 0002: paper only.
+# Deliberately set here and nowhere else — TRADING_MODE in gatewaystart.sh is left
+# empty so there is one source of truth and no way for the two to disagree.
+TradingMode=paper
+
+# --- logging in without a human ------------------------------------------------
+# Set on the expectation of IBKR's second factor, which the owner's LIVE login has.
+# The PAPER login has none, so on this account this line does nothing and the session
+# is NOT read-only — ReadOnlyApi below is the barrier that holds. Kept because it costs
+# nothing and would matter if these credentials ever became a 2FA-enrolled user.
+# What Phase 2 (automated orders) would cost on paper vs live: docs/runbook.md.
+ReadOnlyLogin=yes
+
+# IBKR allows one trading-platform session per username. If a second one appears,
+# this gateway stands down rather than evicting the owner, who trades by hand.
+# Free either way: with no conflict the dialog never appears and this does nothing.
+ExistingSessionDetectedAction=secondary
+
+# --- the API barrier -----------------------------------------------------------
+# Replaces the read-only checkbox the owner would otherwise tick in Global
+# Configuration — there is no display on this host to tick it on. IBC re-asserts it
+# at every start, so unlike a one-time click it cannot be silently undone.
+ReadOnlyApi=yes
+
+# 127.0.0.1 is always allowed through without a dialog, and the agent runs on this
+# same host, so rejecting everything else costs nothing and needs no popup handling.
+AcceptIncomingConnectionAction=reject
+
+# --- no way into IBC from outside ----------------------------------------------
+# IBC can take commands over a socket. It does not. "Inbound commands of any kind"
+# is out of scope for Phase 1 (CLAUDE.md), and this is that scope made real.
+CommandServerPort=0
+
+# --- dialogs that would otherwise sit there waiting for a human ----------------
+AcceptNonBrokerageAccountWarning=yes
+DismissPasswordExpiryWarning=yes
+DismissNSEComplianceNotice=yes
+
+# --- staying alive -------------------------------------------------------------
+# Both times are in the HOST's zone, Europe/Berlin. Kyiv is always one hour later.
+#
+# Every day at this time the gateway either restarts itself or exits for good. Left
+# unset, a fresh 10.50 exits: on 2026-10-05 it logged off at 23:45, IBC found no
+# autorestart file and returned 0, and the gateway stayed down for five days. Setting
+# it makes IBC switch the gateway to Auto Restart at every login — the restart then
+# reuses the session and needs no password. 23:45 is 17:45 ET, or 18:45 ET in the
+# weeks the EU and US clocks change apart: always 1 h 45 min or more after the close.
+# 12-hour format with AM/PM and one space; IBC rejects "23:45".
+AutoRestartTime=11:45 PM
+
+# IBKR requires a full login once a week, after 01:00 ET on Sunday; an auto-restart
+# does not count. At this time on Sundays IBC closes the gateway and its start script
+# logs in again with the password above. 12:00 is 06:00 ET, or 07:00 ET in the weeks
+# the clocks change apart. Chosen by the owner for a live account's 2FA prompt:
+# 13:00 Kyiv. 24-hour format — the opposite of the line above.
+ColdRestartTime=12:00
+
+# --- deliberately NOT set here -------------------------------------------------
+# Bypass* and AllowBlindTrading      — all order-related. Left at their defaults
+#                                      because no order path exists to bypass.
+# SecondFactorDevice                 — no second factor occurs under ReadOnlyLogin.

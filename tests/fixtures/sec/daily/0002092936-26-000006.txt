@@ -1,0 +1,169 @@
+<SEC-DOCUMENT>0002092936-26-000006.txt : 20260930
+<SEC-HEADER>0002092936-26-000006.hdr.sgml : 20260930
+<ACCEPTANCE-DATETIME>20260930210045
+ACCESSION NUMBER:		0002092936-26-000006
+CONFORMED SUBMISSION TYPE:	4
+PUBLIC DOCUMENT COUNT:		1
+CONFORMED PERIOD OF REPORT:	20260930
+FILED AS OF DATE:		20260930
+DATE AS OF CHANGE:		20260930
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			Doehner Cobian Mauricio
+		CENTRAL INDEX KEY:			0002092936
+		ORGANIZATION NAME:           	
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-14946
+		FILM NUMBER:		261428710
+
+	MAIL ADDRESS:	
+		ADDRESS IS A NON US LOCATION: 	YES
+		STREET 1:		AVENIDA RICARDO MARGAIN ZOZAYA 325
+		STREET 2:		COLONIA VALLE DEL CAMPESTRE
+		CITY:			SAN PEDRO GARZA GARCIA
+		NON US STATE TERRITORY:  	NUEVO LEON
+		PROVINCE COUNTRY:   	O5
+		ZIP:			66265
+
+ISSUER:		
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			CEMEX SAB DE CV
+		CENTRAL INDEX KEY:			0001076378
+		STANDARD INDUSTRIAL CLASSIFICATION:	CEMENT, HYDRAULIC [3241]
+		ORGANIZATION NAME:           	04 Manufacturing
+		EIN:				000000000
+		STATE OF INCORPORATION:			O5
+		FISCAL YEAR END:			1231
+
+	BUSINESS ADDRESS:	
+		STREET 1:		AVE. CONSTITUTION 444 PTE
+		CITY:			MONTERREY, NUEVO LEON
+		STATE:			O5
+		ZIP:			64000
+		BUSINESS PHONE:		52(81)83283000
+
+	MAIL ADDRESS:	
+		STREET 1:		AVE. CONSTITUTION 444 PTE
+		CITY:			MONTERREY, NUEVO LEON
+		STATE:			O5
+		ZIP:			64000
+
+	FORMER COMPANY:	
+		FORMER CONFORMED NAME:	CEMEX SA DE CV
+		DATE OF NAME CHANGE:	19990810
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>4
+<SEQUENCE>1
+<FILENAME>primary_doc.xml
+<DESCRIPTION>PRIMARY DOCUMENT
+<TEXT>
+<XML>
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-09-30</periodOfReport>
+
+    <notSubjectToSection16>0</notSubjectToSection16>
+
+    <issuer>
+        <issuerCik>0001076378</issuerCik>
+        <issuerName>CEMEX SAB DE CV</issuerName>
+        <issuerTradingSymbol>CX</issuerTradingSymbol>
+        <issuerForeignTradingSymbol>CEMEX.CPO</issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002092936</rptOwnerCik>
+            <rptOwnerName>Doehner Cobian Mauricio</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>true</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>AVENIDA RICARDO MARGAIN ZOZAYA 325</rptOwnerStreet1>
+            <rptOwnerStreet2>COLONIA VALLE DEL CAMPESTRE</rptOwnerStreet2>
+            <rptOwnerCity>SAN PEDRO GARZA GARCIA</rptOwnerCity>
+            <rptOwnerNonUSStateTerritory>NUEVO LEON</rptOwnerNonUSStateTerritory>
+            <rptOwnerCountry>O5</rptOwnerCountry>
+            <rptOwnerZipCode>66265</rptOwnerZipCode>
+            <rptOwnerStateDescription>MEXICO</rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>0</isDirector>
+            <isOfficer>1</isOfficer>
+            <isTenPercentOwner>0</isTenPercentOwner>
+            <isOther>0</isOther>
+            <officerTitle>EVP Corporate Affairs</officerTitle>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>0</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Ordinary Participation Certificates (CEMEX.CPO)</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-09-30</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>S</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+            </transactionCoding>
+            <transactionTimeliness>
+                <value></value>
+            </transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>927900</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>9.5705</value>
+                    <footnoteId id="F1"/>
+                    <footnoteId id="F2"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>D</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>584930</value>
+                    <footnoteId id="F3"/>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+    </nonDerivativeTable>
+
+    <footnotes>
+        <footnote id="F1">Price per American Depositary Shares (&quot;ADS&quot;).</footnote>
+        <footnote id="F2">The reported price in Column 4 is a weighted average price. These ADSs were sold in multiple transactions at prices ranging from $9.570 to $9.575 per ADS. The holder undertakes to provide to the Issuer, any security holder of the Issuer, or the staff of the Securities and Exchange Commission, upon request, full information regarding the number of ADSs sold at each separate price within the range set forth in this footnote.</footnote>
+        <footnote id="F3">The Ordinary Participation Certificates of the Issuer may be represented by ADS. Each ADS represents 10 Ordinary Participation Certificates.</footnote>
+    </footnotes>
+
+    <ownerSignature>
+        <signatureName>/s/Mauricio Doehner Cobian</signatureName>
+        <signatureDate>2026-09-30</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
+</XML>
+</TEXT>
+</DOCUMENT>
+</SEC-DOCUMENT>

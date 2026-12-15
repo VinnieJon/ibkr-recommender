@@ -1,0 +1,247 @@
+{
+ "asked": {
+  "conId": 9579970,
+  "symbol": "IWM",
+  "whatToShow": "TRADES",
+  "durationStr": "11 Y",
+  "barSizeSetting": "1 day",
+  "useRTH": true
+ },
+ "seconds": 0.98,
+ "timed_out": false,
+ "count": 2764,
+ "errors": [],
+ "bars": [
+  {
+   "date": "2015-10-13",
+   "open": 115.11,
+   "high": 116.3,
+   "low": 113.93,
+   "close": 113.99,
+   "volume": 27852171.0,
+   "average": 115.112,
+   "barCount": 115472
+  },
+  {
+   "date": "2015-10-14",
+   "open": 114.05,
+   "high": 114.75,
+   "low": 112.71,
+   "close": 112.87,
+   "volume": 34458764.0,
+   "average": 113.519,
+   "barCount": 145678
+  },
+  {
+   "date": "2015-10-15",
+   "open": 113.19,
+   "high": 115.57,
+   "low": 112.66,
+   "close": 115.57,
+   "volume": 32708714.0,
+   "average": 114.076,
+   "barCount": 142622
+  },
+  {
+   "date": "2016-03-16",
+   "open": 105.73,
+   "high": 107.33,
+   "low": 105.73,
+   "close": 106.99,
+   "volume": 29947296.0,
+   "average": 106.654,
+   "barCount": 133624
+  },
+  {
+   "date": "2016-03-17",
+   "open": 106.73,
+   "high": 109.1,
+   "low": 106.33,
+   "close": 108.63,
+   "volume": 34699379.0,
+   "average": 107.896,
+   "barCount": 146159
+  },
+  {
+   "date": "2016-03-18",
+   "open": 108.77,
+   "high": 109.95,
+   "low": 108.7,
+   "close": 109.61,
+   "volume": 28598537.0,
+   "average": 109.554,
+   "barCount": 127056
+  },
+  {
+   "date": "2016-03-21",
+   "open": 109.44,
+   "high": 109.94,
+   "low": 109.08,
+   "close": 109.35,
+   "volume": 21030693.0,
+   "average": 109.449,
+   "barCount": 95572
+  },
+  {
+   "date": "2016-03-22",
+   "open": 108.78,
+   "high": 109.69,
+   "low": 108.47,
+   "close": 109.22,
+   "volume": 18835769.0,
+   "average": 109.224,
+   "barCount": 83721
+  },
+  {
+   "date": "2021-07-15",
+   "open": 217.83,
+   "high": 219.06,
+   "low": 214.94,
+   "close": 217.63,
+   "volume": 34023365.0,
+   "average": 217.156,
+   "barCount": 211120
+  },
+  {
+   "date": "2021-07-16",
+   "open": 219.83,
+   "high": 219.88,
+   "low": 214.47,
+   "close": 214.95,
+   "volume": 25656636.0,
+   "average": 216.866,
+   "barCount": 164561
+  },
+  {
+   "date": "2021-07-19",
+   "open": 210.63,
+   "high": 214.45,
+   "low": 209.05,
+   "close": 211.73,
+   "volume": 44710697.0,
+   "average": 211.396,
+   "barCount": 298656
+  },
+  {
+   "date": "2021-07-20",
+   "open": 212.2,
+   "high": 219.27,
+   "low": 211.26,
+   "close": 218.3,
+   "volume": 28060835.0,
+   "average": 216.627,
+   "barCount": 178136
+  },
+  {
+   "date": "2021-07-21",
+   "open": 219.45,
+   "high": 222.22,
+   "low": 219.36,
+   "close": 222.06,
+   "volume": 21290335.0,
+   "average": 221.442,
+   "barCount": 137626
+  },
+  {
+   "date": "2021-07-22",
+   "open": 221.47,
+   "high": 221.57,
+   "low": 217.58,
+   "close": 218.53,
+   "volume": 24275416.0,
+   "average": 218.982,
+   "barCount": 163541
+  },
+  {
+   "date": "2024-06-05",
+   "open": 203.27,
+   "high": 205.06,
+   "low": 201.79,
+   "close": 205.06,
+   "volume": 15494472.0,
+   "average": 203.914,
+   "barCount": 71552
+  },
+  {
+   "date": "2024-06-06",
+   "open": 204.17,
+   "high": 204.81,
+   "low": 202.98,
+   "close": 203.59,
+   "volume": 12273142.0,
+   "average": 203.773,
+   "barCount": 57730
+  },
+  {
+   "date": "2024-06-07",
+   "open": 201.51,
+   "high": 203.17,
+   "low": 200.68,
+   "close": 201.2,
+   "volume": 14931949.0,
+   "average": 201.733,
+   "barCount": 72731
+  },
+  {
+   "date": "2024-06-10",
+   "open": 199.52,
+   "high": 202.13,
+   "low": 199.01,
+   "close": 201.89,
+   "volume": 14382430.0,
+   "average": 200.988,
+   "barCount": 66808
+  },
+  {
+   "date": "2024-06-11",
+   "open": 199.64,
+   "high": 201.02,
+   "low": 198.42,
+   "close": 200.64,
+   "volume": 18107824.0,
+   "average": 199.845,
+   "barCount": 84099
+  },
+  {
+   "date": "2024-06-12",
+   "open": 205.86,
+   "high": 207.27,
+   "low": 203.1,
+   "close": 203.72,
+   "volume": 29896081.0,
+   "average": 205.38,
+   "barCount": 157918
+  },
+  {
+   "date": "2026-10-07",
+   "open": 278.25,
+   "high": 279.04,
+   "low": 276.94,
+   "close": 277.7,
+   "volume": 17993462.0,
+   "average": 277.919,
+   "barCount": 164334
+  },
+  {
+   "date": "2026-10-08",
+   "open": 276.3,
+   "high": 277.83,
+   "low": 274.52,
+   "close": 277.57,
+   "volume": 27173190.0,
+   "average": 276.443,
+   "barCount": 240710
+  },
+  {
+   "date": "2026-10-09",
+   "open": 278.21,
+   "high": 279.88,
+   "low": 277.46,
+   "close": 278.94,
+   "volume": 12403187.0,
+   "average": 278.751,
+   "barCount": 111522
+  }
+ ],
+ "trimmed": "23 of 2764 bars kept"
+}

@@ -1,0 +1,24 @@
+{
+  "note": "a row asked one past the tab's last",
+  "request": {
+    "method": "GET",
+    "path": "/v4/spreadsheets/SPREADSHEET_ID/values:batchGet",
+    "query": {},
+    "params": {
+      "majorDimension": "ROWS",
+      "valueRenderOption": "UNFORMATTED_VALUE",
+      "ranges": [
+        "'Calendar'!A106:E106"
+      ]
+    },
+    "json": null
+  },
+  "status": 400,
+  "body": {
+    "error": {
+      "code": 400,
+      "message": "Range (Calendar!A106:E106) exceeds grid limits. Max rows: 105, max columns: 5",
+      "status": "INVALID_ARGUMENT"
+    }
+  }
+}

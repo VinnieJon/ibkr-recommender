@@ -1,0 +1,17 @@
+{
+ "asked": {
+  "symbol": "NUKO",
+  "exchange": "SMART",
+  "currency": "USD",
+  "primaryExchange": "NASDAQ"
+ },
+ "count": 1,
+ "details": [
+  {
+   "conId": 1000047,
+   "primaryExchange": "NASDAQ",
+   "longName": "KESTREL CORP",
+   "timeZoneId": "US/Eastern"
+  }
+ ]
+}

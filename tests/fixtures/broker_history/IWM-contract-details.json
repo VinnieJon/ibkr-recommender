@@ -1,0 +1,17 @@
+{
+ "asked": {
+  "symbol": "IWM",
+  "exchange": "SMART",
+  "currency": "USD",
+  "primaryExchange": "ARCA"
+ },
+ "count": 1,
+ "details": [
+  {
+   "conId": 9579970,
+   "primaryExchange": "ARCA",
+   "longName": "ISHARES RUSSELL 2000 ETF",
+   "timeZoneId": "US/Eastern"
+  }
+ ]
+}

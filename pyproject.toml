@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trading-agent"
+# Single source of truth is trading_agent.__version__ (see [tool.setuptools.dynamic]).
+dynamic = ["version"]
+description = "Phase 1 recommender-mode trading agent for Interactive Brokers"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "structlog>=24.0",
+    "PyYAML",
+    # Iter 3, imported only inside src/trading_agent/ibkr/. The maintained fork of ib_insync,
+    # whose repository was archived in 2024; same API, different import name.
+    "ib_async>=2.1,<3",
+    # Iter 4, imported only inside src/trading_agent/fetch/, the one HTTP client: it owns the
+    # pacing and the declared contact. Still 0.x, where a minor release may break, hence the bound.
+    "httpx>=0.28.1,<0.29",
+    # Iter 6, imported only inside src/trading_agent/sheets/ (and t01's proof): used through its
+    # pass-through batch call, so its convenience layer is not relied on (sad.md §9).
+    "gspread>=6.2,<7",
+    "google-auth>=2.40,<3",
+    # Iter 6, the HTTP library under gspread and google-auth: sheets/ names its failures to tell a
+    # dropped connection from a refusal. Declared, not left to arrive through gspread's own needs.
+    "requests>=2.32,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    # Pinned with upper bounds: an unpinned dev toolchain made CI disagree with local
+    # checks on the very first run (ruff 0.15 locally vs 0.16 in CI, different default
+    # rule sets). The gate has to be reproducible to be a gate.
+    "pytest>=9.1,<10",
+    "pytest-cov>=7.1,<8",
+    "mypy>=2.4,<3",
+    "ruff>=0.16,<0.17",
+    "types-PyYAML",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = {attr = "trading_agent.__version__"}
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# Stated explicitly rather than inherited: ruff widens its default set between minor
+# versions, so "whatever ruff checks today" is not a contract. Widening this list is a
+# deliberate decision, not a side effect of a version bump.
+select = ["E4", "E7", "E9", "F"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=trading_agent --cov-report=term-missing --cov-fail-under=90"

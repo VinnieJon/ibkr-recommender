@@ -1,0 +1,32 @@
+{
+ "errors": [
+  {
+   "at": "2026-10-12T09:33:09.175194+00:00",
+   "req_id": -1,
+   "code": 2104,
+   "message": "Market data farm connection is OK:eufarm",
+   "contract": "None"
+  },
+  {
+   "at": "2026-10-12T09:33:09.175314+00:00",
+   "req_id": -1,
+   "code": 2107,
+   "message": "HMDS data farm connection is inactive but should be available upon demand.euhmds",
+   "contract": "None"
+  },
+  {
+   "at": "2026-10-12T09:33:09.175338+00:00",
+   "req_id": -1,
+   "code": 2106,
+   "message": "HMDS data farm connection is OK:ushmds",
+   "contract": "None"
+  },
+  {
+   "at": "2026-10-12T09:33:09.175353+00:00",
+   "req_id": -1,
+   "code": 2158,
+   "message": "Sec-def data farm connection is OK:secdefeu",
+   "contract": "None"
+  }
+ ]
+}

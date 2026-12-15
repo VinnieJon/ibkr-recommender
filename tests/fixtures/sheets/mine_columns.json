@@ -1,0 +1,51 @@
+{
+  "note": "Mine's two columns",
+  "request": {
+    "method": "GET",
+    "path": "/v4/spreadsheets/SPREADSHEET_ID/values:batchGet",
+    "query": {},
+    "params": {
+      "majorDimension": "COLUMNS",
+      "valueRenderOption": "UNFORMATTED_VALUE",
+      "ranges": [
+        "'Mine'!A2:A",
+        "'Mine'!C2:C"
+      ]
+    },
+    "json": null
+  },
+  "status": 200,
+  "body": {
+    "spreadsheetId": "SPREADSHEET_ID",
+    "valueRanges": [
+      {
+        "range": "Mine!A2:A500",
+        "majorDimension": "COLUMNS",
+        "values": [
+          [
+            "brk.b",
+            "key",
+            "AAPL",
+            "",
+            "MSFT",
+            " nuko "
+          ]
+        ]
+      },
+      {
+        "range": "Mine!C2:C500",
+        "majorDimension": "COLUMNS",
+        "values": [
+          [
+            12,
+            "",
+            "abc",
+            "",
+            0.12,
+            "8,5"
+          ]
+        ]
+      }
+    ]
+  }
+}

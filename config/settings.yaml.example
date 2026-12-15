@@ -1,0 +1,116 @@
+trailing:
+  default_pct: 8.0             # a stock's own percent is typed on the dashboard's Mine tab (Iter 6)
+
+broker:
+  connect_timeout_s: 30        # give up connecting after this; the cycle then fails
+  read_timeout_s: 60           # limit for reading the whole portfolio
+
+sec:
+  contact_email: "you@example.com"  # REPLACE, or nothing loads: the SEC gets it with every request
+  max_requests_per_s: 5        # the SEC allows 10; a value above 10 is refused
+
+prices:                        # the free price source (Tiingo), for companies that no longer trade
+  plan: starter                # the free plan: 50 an hour, 1,000 a day, 500 symbols a month;
+                               # `power` only while the paid plan is paid for (t25). A limit can be
+                               # set lower: max_requests_per_hour, max_requests_per_day,
+                               # max_symbols_per_month; a higher one is refused
+
+sources:                       # the daily collection's sources; one switched off needs a reason
+  sec: {enabled: true}
+  broker: {enabled: true}
+  prices: {enabled: true}
+  # earnings: off while ALPHAVANTAGE_API_KEY is not set, with that reason; on once it is (Iter 6)
+
+sheets:                        # the dashboard's tabs by id — the gid in a tab's address; set at deployment
+  positions_tab_id: null
+  scorecard_tab_id: null
+  log_tab_id: null
+  calendar_tab_id: null
+  mine_tab_id: null            # the user's own tab: the agent reads its percent column only
+  candidates_tab_id: null      # Iter 5: the monthly selection's rows; passed over while not set
+  findings_tab_id: null        # Iter 5: warning signs found after a selection; passed over while not set
+  rules_tab_id: null           # Iter 5: the user's own tab: the agent reads its two rule cells only
+  sold_tab_id: null            # stocks watched after a sale (ADR 0024); passed over while not set
+  progress_tab_id: null        # profit, each stock, verdicts (ADR 0027); passed over while not set
+
+candidates:                    # the monthly selection's thresholds (Iter 5), as the owner approved them;
+                               # a value outside its bounds is refused by name. Dollars as 100_000_000:
+                               # YAML reads 1e8 as text
+  min_revenue_usd: 100_000_000         # T1, no price needed: the latest fiscal year's revenue
+  min_market_value_usd: 300_000_000    # T1, once priced: price × the shares filed last
+  min_traded_per_day_usd: 1_000_000    # T1, once priced: close × volume, on average over
+  traded_sessions: 20                  #   this many sessions (1–60) before the selection day
+  min_return_on_capital: 0.10          # T2: operating income after tax ÷ (equity + debt); fractions 0–1
+  tax_rate: 0.21                       # T2: the tax taken from operating income first
+  max_margin_drop_points: 2.0          # T3: operating margin at most this many points below its 5-year average
+  max_net_debt_to_ebitda: 2.0          # T4: debt less cash ÷ operating income before D&A, 0–10; net cash passes
+  min_fcf_positive_years: 4            # T5: free cash flow above zero in at least this many
+  fcf_years: 5                         #   of the last this many fiscal years (1–10)
+  revenue_years: 5                     # T6: revenue above that of this many fiscal years before (1–10)
+  max_share_growth: 0.10               # T7: shares outstanding up more than this in a year is a warning sign
+  rows: 20                             # T8: rows on the Candidates tab, cheapest first (1–100)
+  selection_weekday: 5                 # T9: the first of this weekday each month: 0 Monday … 5 Saturday, 6 Sunday;
+                                       #   at 10:00 Kyiv, the hour the trading-select timer holds
+  max_free_symbols: 100                # the most companies one selection asks the free price source for (0–500):
+                                       #   its 500 symbols a month are shared with the daily collection
+  growing_min_cagr: 0.10               # how a row reads, not who is chosen: "growing" when revenue's compound
+                                       #   average over three fiscal years is at least this a year (0–1)
+  dividend_jump_ratio: 1.5             # "may include a one-off payment": twelve months' dividends above this
+                                       #   times the twelve before (above 1, up to 10)
+  dividend_cut_ratio: 0.5              # "may have been cut": the latest quarter's below this times the same
+                                       #   quarter a year before (between 0 and 1)
+  eps_unchanged_within: 0.02           # the report conclusion: EPS "unchanged" within this of the analysts'
+                                       #   estimate, improved or worse beyond it (0–1)
+  revenue_unchanged_within: 0.01       #   revenue within this of the same quarter a year before (0–1)
+  margin_unchanged_within_points: 0.5  #   the operating margin within this many points of it (0–100)
+  report_news_days: 7                  #   a report is news if filed at most this many days before it is first
+                                       #   shown (0–31); an older one, caught up, is not named
+  report_retry_days: 5                 # days a pending figure or estimate is tried again before it reads
+                                       #   "unknown" or "no estimate" (1–30)
+  max_estimate_requests: 22            # the most Alpha Vantage estimate requests a day, Kyiv (0–24): its free 25
+                                       #   a day, less the calendar's one
+
+notify:                        # Iter 7: messages to the user's chat, reports to the outside watcher;
+                               # nothing is sent until TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set,
+                               # and nothing reported until the HEALTHCHECKS_ keys are too
+  mark: ""                     # before every message; the Mac sets one, e.g. "DEV", so its messages
+                               #   read as from development (one bot for both)
+  usual_minutes: {cycle: 5, collection: 120, selection: 120}   # each run's longest, added to its
+  grace_minutes: {cycle: 75, collection: 15, selection: 15}     #   next start, then the grace, for
+                               #   the deadline it sets at the watcher; the daily runs' never past
+                               #   their units' TimeoutStartSec (20h, 2h)
+  budget_seconds: 15           # the most a run spends on the chat and the watcher (1-15)
+  checks: {cycle: trading-cycle, collection: trading-collect, selection: trading-select}
+                               # the watcher's checks by slug; null and that run never reports —
+                               #   the Mac's settings set all three to null
+
+sold:                          # the post-sale watch (ADR 0024); the rebound is trailing.default_pct
+  profit_floor_pct: 4.0        # below this profit, as % of the re-entry level, the default stop is suggested
+  typo_pct: 20.0               # a sale price further than this from the agent's own price is refused
+  split_tolerance_pct: 10.0    # the broker's history this far from the agent's own price that day: a split
+  max_watches: 20              # stocks watched at once
+  pricing_budget_s: 60.0       # seconds a cycle may spend pricing watched stocks
+
+progress:                      # portfolio progress (ADR 0027)
+  verdict_sessions: 20         # a sale's verdict is fixed at the close this many sessions after it (1-250)
+  stop_sale_within_pct: 1.0    # a sale at or below the recommended stop plus this % is a stop sale (0-10)
+  benchmark_symbol: "SPY"      # the S&P 500, as its fund's split-restated daily close
+  benchmark_exchange: "ARCA"
+  benchmark_instrument_id:     # the fund's broker id for its quote each cycle; left empty, SPY's 756733
+
+market:                        # the market reading on WATCH / STOP TRIGGERED messages (market-or-stock)
+  fall_pct: 1.0                # a move down by less than this % is no fall (0.1-10, in steps of 0.1)
+  times: 3.0                   # up to this many times the market's fall, a holding moved with it (1-20, steps of 0.1)
+
+paths:
+  state_db: "data/state.db"
+  disclosures_db: "data/disclosures.db"   # filings, prices, checks, verdicts (Iter 4)
+  candidates_db: "data/candidates.db"     # the monthly selections (Iter 5); written only by the selection
+  notifications_db: "data/notifications.db"  # Iter 7: the messages and what was delivered (ADR 0022)
+                                          # these two, left out, go beside state_db
+  logs_dir: "logs"
+
+# Retired with congressional trades on 2026-10-24 (ADR 0019): the `congress` section, sources.house,
+# sources.senate, sheets.congress_tab_id, paths.archive_dir. A file that still holds them loads, and
+# every process names them in its log. Keep them while a rollback past that change may be wanted —
+# older code needs them (docs/rollback-plan.md §2) — and delete them after.

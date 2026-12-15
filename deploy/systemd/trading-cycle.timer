@@ -1,0 +1,16 @@
+[Unit]
+Description=The cycle, eight times a weekday in New York time (ADR 0015)
+
+[Timer]
+# 09:45 … 15:45 and 16:15 ET, Monday to Friday — 16:45 … 23:15 Kyiv in most weeks. The first sees
+# the open and the last the close through the 15-minute delay (Iter 6 PRD N1). The zone is named, so
+# the times follow the market through the weeks the clocks change apart. config.CYCLE_TIMES_ET holds
+# the same times; tests/test_config.py keeps the two equal.
+OnCalendar=Mon..Fri *-*-* 09..15:45:00 America/New_York
+OnCalendar=Mon..Fri *-*-* 16:15:00 America/New_York
+# A cycle missed while the host was down is stale by the next one: not caught up.
+Persistent=false
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

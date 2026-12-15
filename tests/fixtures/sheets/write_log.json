@@ -1,0 +1,146 @@
+{
+  "note": "the Log tab written whole: three rows, each a string beginning =, + or @",
+  "request": {
+    "method": "POST",
+    "path": "/v4/spreadsheets/SPREADSHEET_ID:batchUpdate",
+    "query": {},
+    "params": null,
+    "json": {
+      "requests": [
+        {
+          "updateCells": {
+            "range": {
+              "sheetId": 104,
+              "startRowIndex": 0,
+              "endRowIndex": 1,
+              "startColumnIndex": 0,
+              "endColumnIndex": 1
+            },
+            "rows": [
+              {
+                "values": [
+                  {
+                    "userEnteredValue": {
+                      "stringValue": "Written by t08's recording"
+                    }
+                  }
+                ]
+              }
+            ],
+            "fields": "userEnteredValue"
+          }
+        },
+        {
+          "updateCells": {
+            "range": {
+              "sheetId": 104,
+              "startRowIndex": 2,
+              "endRowIndex": 502,
+              "startColumnIndex": 0,
+              "endColumnIndex": 5
+            },
+            "rows": [
+              {
+                "values": [
+                  {
+                    "userEnteredValue": {
+                      "numberValue": 46316.774551045855
+                    }
+                  },
+                  {
+                    "userEnteredValue": {
+                      "stringValue": "cycle"
+                    }
+                  },
+                  {
+                    "userEnteredValue": {
+                      "stringValue": "info"
+                    }
+                  },
+                  {
+                    "userEnteredValue": {
+                      "stringValue": "run_finished"
+                    }
+                  },
+                  {
+                    "userEnteredValue": {
+                      "stringValue": "=1+1"
+                    }
+                  }
+                ]
+              },
+              {
+                "values": [
+                  {
+                    "userEnteredValue": {
+                      "numberValue": 46316.774551045855
+                    }
+                  },
+                  {
+                    "userEnteredValue": {
+                      "stringValue": "cycle"
+                    }
+                  },
+                  {
+                    "userEnteredValue": {
+                      "stringValue": "warning"
+                    }
+                  },
+                  {
+                    "userEnteredValue": {
+                      "stringValue": "price_refused"
+                    }
+                  },
+                  {
+                    "userEnteredValue": {
+                      "stringValue": "+ a plus"
+                    }
+                  }
+                ]
+              },
+              {
+                "values": [
+                  {
+                    "userEnteredValue": {
+                      "numberValue": 46316.774551045855
+                    }
+                  },
+                  {
+                    "userEnteredValue": {
+                      "stringValue": "collection"
+                    }
+                  },
+                  {
+                    "userEnteredValue": {
+                      "stringValue": "info"
+                    }
+                  },
+                  {
+                    "userEnteredValue": {
+                      "stringValue": "collection_finished"
+                    }
+                  },
+                  {
+                    "userEnteredValue": {
+                      "stringValue": "@ an at"
+                    }
+                  }
+                ]
+              }
+            ],
+            "fields": "userEnteredValue"
+          }
+        }
+      ]
+    }
+  },
+  "status": 200,
+  "body": {
+    "spreadsheetId": "SPREADSHEET_ID",
+    "replies": [
+      {},
+      {}
+    ],
+    "commentUpdateState": "NO_UPDATES_REQUESTED"
+  }
+}

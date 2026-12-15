@@ -1,0 +1,49 @@
+[Unit]
+Description=Monthly selection of candidates, or the watch of their new filings (Iter 5)
+After=network-online.target
+Wants=network-online.target
+# Neither Requires= nor After= the gateway, on purpose: a selection whose gateway is down asks the
+# free source for at most candidates.max_free_symbols companies (100) — about 250 are healthy, so
+# that is fewer than half, and the month's selection fails, recorded, and is tried the next day
+# (candidates PRD AC-10) — while a day of the watch needs no gateway at all. The cap keeps the free
+# plan's 500 symbols a month for the collection; raising it is the owner's call.
+
+[Service]
+# Started by trading-select.timer, or by hand with `systemctl start` — never `make select` on the
+# host, which would run outside the limits below and beside a timer-started one: two writers of
+# candidates.db and of data/tmp/, and two broker clients with one id.
+Type=oneshot
+User=tagent
+Group=tagent
+WorkingDirectory=/opt/trading-agent/app
+# The command itself, not `make select`: make exits 2 for any failure, and the journal has to tell
+# 1 (the selection failed, the one before stays shown) from 3 (a crash).
+ExecStart=/opt/trading-agent/app/.venv/bin/python -m trading_agent.selection
+
+# The selection finishes within two hours (PRD N2): two bulk files of about 1.5 GB each, a pass over
+# about 6,000 listed companies (51 s on the development machine, t06), about 250 10-Ks and about 250
+# broker histories, each paced. A oneshot has no limit by default, so a hung one would hold the unit
+# for ever and every later day would be skipped in silence. A stop is recorded as a failed selection
+# and the next day's run tries again, up to the sixth day after the first.
+TimeoutStartSec=2h
+
+# ADR 0009: a co-tenant on a shared host is bounded. One zip entry at a time, the largest company's
+# facts about 50 MB parsed; the zip reader's index peaked at 190 MB and a whole pass at 230 MB, all
+# 2,520 members' checks held at 357 MB (t04, t06, t07). At the cap the kernel swaps the selection's
+# own memory rather than killing it — slower, not dead — up to 512M more, as for the collection, so
+# that the two together take at most 1 GB of the 4 GB cushion the other services share; past that,
+# oom-kill.
+MemoryMax=768M
+MemorySwapMax=512M
+
+# The collection unit's walls (its file says why): it reads documents fetched from the internet —
+# the SEC's bulk files, 10-Ks — on a shared host. Only the data directory is writable —
+# candidates.db, disclosures.db for the free source's month, data/tmp/ for the bulk files, the logs
+# — and the gateway's password, the deploy key and the dashboard's Google key, which the selection
+# never needs, cannot be opened by their paths.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/trading-agent/data
+InaccessiblePaths=-/opt/trading-agent/ibc -/opt/trading-agent/.ssh -/opt/trading-agent/keys

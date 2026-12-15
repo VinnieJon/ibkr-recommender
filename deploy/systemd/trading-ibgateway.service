@@ -1,0 +1,46 @@
+[Unit]
+Description=IB Gateway via IBC (paper account, read-only API)
+After=network-online.target trading-xvfb.service
+Wants=network-online.target
+# BindsTo, not Requires: the gateway exits non-zero the moment its display goes
+# away, so when Xvfb stops this unit must stop too rather than fail repeatedly.
+BindsTo=trading-xvfb.service
+# No start-rate limit. Once Restart= is switched on, a gateway standing down
+# because the owner's own session holds the account would otherwise exhaust the
+# default burst and land in a permanently failed state, which is worse than
+# retrying slowly.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=tagent
+Group=tagent
+Environment=DISPLAY=:99
+# -inline is mandatory. Without it gatewaystart.sh tries to launch IBC inside an
+# xterm, backgrounds it and exits 0 — systemd reports success and nothing runs.
+ExecStart=/opt/trading-agent/ibc/gatewaystart.sh -inline
+
+# The login was verified on 2026-10-05 before this was switched on — until then a
+# restart loop would have retried rejected credentials against IBKR, which locks
+# the account. If the credentials are ever changed, set Restart=no again until one
+# manual start has logged in. 60 s between attempts keeps a gateway that stands
+# down for the owner's own session (ExistingSessionDetectedAction=secondary) from
+# hammering IBKR while that session lasts.
+#
+# always, not on-failure: IBC returns 0 when the gateway exits without an
+# autorestart file, and on 2026-10-05 that left it down for five days with this
+# unit reporting success. The daily and weekly restarts happen inside IBC's start
+# script and never reach systemd; this catches any clean exit they do not cover.
+# A manual `systemctl stop` is still final.
+Restart=always
+RestartSec=60
+
+# ADR 0009: the gateway is the designated casualty under memory pressure, not a
+# co-tenant. Provisional: -Xmx768m plus ~250 MB non-heap puts a loaded gateway
+# near 1.0 GB, so this is 1.5x that. It must stay ABOVE -Xmx or the kernel kills
+# the process exactly when the JVM believes it still has room. Revise against
+# real numbers after it has run logged in for a while.
+MemoryMax=1.5G
+
+[Install]
+WantedBy=multi-user.target

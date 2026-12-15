@@ -1,0 +1,18 @@
+[Unit]
+Description=Types the live user's one-time code into IB Gateway's second-factor dialog
+After=trading-xvfb.service
+BindsTo=trading-xvfb.service
+
+[Service]
+Type=simple
+User=tagent
+Group=tagent
+Environment=DISPLAY=:99
+Environment=XAUTHORITY=/opt/trading-gateway/.Xauthority
+ExecStart=/opt/trading-gateway/totp/totp-watch.sh
+Restart=always
+RestartSec=10
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

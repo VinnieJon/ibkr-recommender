@@ -1,0 +1,10 @@
+Description:           Daily Index of EDGAR Dissemination Feed
+Last Data Received:    Sep 18, 2026
+Comments:              webmaster@sec.gov
+Anonymous FTP:         ftp://ftp.sec.gov/edgar/
+ 
+CIK|Company Name|Form Type|Date Filed|File Name
+--------------------------------------------------------------------------------
+1002910|AMEREN CORP|8-K|20260918|edgar/data/1002910/0001104659-26-108859.txt
+1560258|electroCore, Inc.|4/A|20260918|edgar/data/1560258/0001493152-26-043251.txt
+2117241|Fox Michael|4/A|20260918|edgar/data/2117241/0001493152-26-043251.txt

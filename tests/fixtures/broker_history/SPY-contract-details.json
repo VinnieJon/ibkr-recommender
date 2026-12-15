@@ -1,0 +1,17 @@
+{
+ "asked": {
+  "symbol": "SPY",
+  "exchange": "SMART",
+  "currency": "USD",
+  "primaryExchange": "ARCA"
+ },
+ "count": 1,
+ "details": [
+  {
+   "conId": 756733,
+   "primaryExchange": "ARCA",
+   "longName": "SS SPDR S&P 500 ETF TRUST-US",
+   "timeZoneId": "US/Eastern"
+  }
+ ]
+}

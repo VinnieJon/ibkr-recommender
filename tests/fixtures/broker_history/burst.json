@@ -1,0 +1,90 @@
+{
+ "whatToShow": "ADJUSTED_LAST",
+ "durationStr": "11 Y",
+ "timings": [
+  {
+   "symbol": "AAPL",
+   "seconds": 1.02,
+   "timed_out": false,
+   "count": 2764,
+   "errors": []
+  },
+  {
+   "symbol": "MSFT",
+   "seconds": 0.95,
+   "timed_out": false,
+   "count": 2764,
+   "errors": []
+  },
+  {
+   "symbol": "AMZN",
+   "seconds": 0.63,
+   "timed_out": false,
+   "count": 2764,
+   "errors": []
+  },
+  {
+   "symbol": "JPM",
+   "seconds": 0.95,
+   "timed_out": false,
+   "count": 2764,
+   "errors": []
+  },
+  {
+   "symbol": "XOM",
+   "seconds": 1.2,
+   "timed_out": false,
+   "count": 2762,
+   "errors": []
+  },
+  {
+   "symbol": "KO",
+   "seconds": 1.14,
+   "timed_out": false,
+   "count": 2764,
+   "errors": []
+  },
+  {
+   "symbol": "PG",
+   "seconds": 1.09,
+   "timed_out": false,
+   "count": 2764,
+   "errors": []
+  },
+  {
+   "symbol": "HD",
+   "seconds": 1.08,
+   "timed_out": false,
+   "count": 2764,
+   "errors": []
+  },
+  {
+   "symbol": "CVX",
+   "seconds": 1.2,
+   "timed_out": false,
+   "count": 2764,
+   "errors": []
+  },
+  {
+   "symbol": "PFE",
+   "seconds": 1.09,
+   "timed_out": false,
+   "count": 2764,
+   "errors": []
+  },
+  {
+   "symbol": "INTC",
+   "seconds": 0.7,
+   "timed_out": false,
+   "count": 2764,
+   "errors": []
+  },
+  {
+   "symbol": "CSCO",
+   "seconds": 1.02,
+   "timed_out": false,
+   "count": 2764,
+   "errors": []
+  }
+ ]
+}

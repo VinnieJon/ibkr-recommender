@@ -1,0 +1,57 @@
+{
+  "note": "a write naming a tab id the spreadsheet has not",
+  "request": {
+    "method": "POST",
+    "path": "/v4/spreadsheets/SPREADSHEET_ID:batchUpdate",
+    "query": {},
+    "params": null,
+    "json": {
+      "requests": [
+        {
+          "updateCells": {
+            "range": {
+              "sheetId": 2000000000,
+              "startRowIndex": 0,
+              "endRowIndex": 1,
+              "startColumnIndex": 0,
+              "endColumnIndex": 1
+            },
+            "rows": [
+              {
+                "values": [
+                  {
+                    "userEnteredValue": {
+                      "stringValue": "Written with no rows"
+                    }
+                  }
+                ]
+              }
+            ],
+            "fields": "userEnteredValue"
+          }
+        },
+        {
+          "updateCells": {
+            "range": {
+              "sheetId": 2000000000,
+              "startRowIndex": 2,
+              "endRowIndex": 502,
+              "startColumnIndex": 0,
+              "endColumnIndex": 5
+            },
+            "rows": [],
+            "fields": "userEnteredValue"
+          }
+        }
+      ]
+    }
+  },
+  "status": 400,
+  "body": {
+    "error": {
+      "code": 400,
+      "message": "Invalid requests[0].updateCells: No grid with id: 2000000000",
+      "status": "INVALID_ARGUMENT"
+    }
+  }
+}

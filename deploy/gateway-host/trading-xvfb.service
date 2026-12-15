@@ -1,0 +1,21 @@
+[Unit]
+Description=Virtual X display :99 for IB Gateway, only tagent may use it
+# The gateway host's display (ADR 0026). Unlike the main host's, it is started with -auth: the
+# second-factor dialog is typed into here, so no other local user may read or type into it.
+
+[Service]
+Type=simple
+User=tagent
+Group=tagent
+# A fresh cookie at every start, readable by tagent only. The gateway and the code watcher read
+# it through XAUTHORITY; anyone without it is refused ("Authorization required").
+ExecStartPre=/bin/sh -c 'umask 077; rm -f /opt/trading-gateway/.Xauthority; /usr/bin/xauth -q -f /opt/trading-gateway/.Xauthority add :99 . "$(/usr/bin/mcookie)"'
+ExecStart=/usr/bin/Xvfb :99 -screen 0 1280x1024x24 -nolisten tcp -auth /opt/trading-gateway/.Xauthority
+Restart=on-failure
+RestartSec=5
+# As on the main host: direct, so a crash does not pass through inactive and leave the gateway
+# stopped by BindsTo= with nothing to start it again.
+RestartMode=direct
+
+[Install]
+WantedBy=multi-user.target

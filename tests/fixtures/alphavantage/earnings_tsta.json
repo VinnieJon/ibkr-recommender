@@ -1,0 +1,47 @@
+{
+ "symbol": "TSTA",
+ "annualEarnings": [
+  {
+   "fiscalDateEnding": "2025-12-31",
+   "reportedEPS": "11.40"
+  }
+ ],
+ "quarterlyEarnings": [
+  {
+   "fiscalDateEnding": "2026-09-30",
+   "reportedDate": "2026-10-21",
+   "reportedEPS": "2.95",
+   "estimatedEPS": "2.88",
+   "surprise": "0.07",
+   "surprisePercentage": "2.4306",
+   "reportTime": "post-market"
+  },
+  {
+   "fiscalDateEnding": "2026-06-30",
+   "reportedDate": "2026-07-22",
+   "reportedEPS": "2.93",
+   "estimatedEPS": "2.93",
+   "surprise": "0",
+   "surprisePercentage": "0",
+   "reportTime": "post-market"
+  },
+  {
+   "fiscalDateEnding": "2026-03-31",
+   "reportedDate": "2026-04-22",
+   "reportedEPS": "-0.12",
+   "estimatedEPS": "None",
+   "surprise": "None",
+   "surprisePercentage": "None",
+   "reportTime": "post-market"
+  },
+  {
+   "fiscalDateEnding": "2025-12-31",
+   "reportedDate": "2026-01-28",
+   "reportedEPS": "None",
+   "estimatedEPS": "3.10",
+   "surprise": "None",
+   "surprisePercentage": "None",
+   "reportTime": "post-market"
+  }
+ ]
+}

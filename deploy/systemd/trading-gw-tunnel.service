@@ -1,0 +1,27 @@
+[Unit]
+Description=SSH tunnel to the gateway host's API: 127.0.0.1:4001 here is 127.0.0.1:4001 there (ADR 0026)
+After=network-online.target
+Wants=network-online.target
+# No start-rate limit: the gateway host may be rebooting; keep trying every 15 s.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=tagent
+Group=tagent
+# The key can do nothing but this one forward: on the gateway host its authorized_keys line is
+# restrict,port-forwarding,permitopen="127.0.0.1:4001" for the user `tunnel`, whose shell is
+# nologin. The host key is pinned in tagent's known_hosts; a changed one stops the tunnel.
+ExecStart=/usr/bin/ssh -N -T \
+    -i /opt/trading-agent/.ssh/gw_tunnel \
+    -o IdentitiesOnly=yes -o BatchMode=yes \
+    -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/opt/trading-agent/.ssh/known_hosts \
+    -o ExitOnForwardFailure=yes \
+    -o ServerAliveInterval=15 -o ServerAliveCountMax=3 \
+    -L 127.0.0.1:4001:127.0.0.1:4001 \
+    tunnel@GATEWAY_HOST
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

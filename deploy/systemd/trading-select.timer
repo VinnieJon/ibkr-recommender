@@ -1,0 +1,16 @@
+[Unit]
+Description=Monthly selection, or its watch, daily at 09:00 Europe/Berlin, 10:00 Kyiv (Iter 5)
+
+[Timer]
+# Daily: the command decides what is due — the month's first Saturday, a retry within the six days
+# after a failed one, or the watch (candidates sad §4). 10:00 Kyiv all year, since Ukraine and the EU
+# change their clocks on the same days; the code reads this hour as SELECTION_HOUR_KYIV, and a test
+# holds the two equal. It comes after the broker's European servers' daily reset, 06:25-07:45 CET,
+# which twice cut the collection's history short (runbook § Known, not fixed). The zone is named so
+# the time does not follow the host's.
+OnCalendar=*-*-* 09:00:00 Europe/Berlin
+# A day missed while the host was down runs at its next boot.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

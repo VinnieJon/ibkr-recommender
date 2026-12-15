@@ -1,0 +1,44 @@
+trailing:
+  default_pct: 8.0             # a stock's own percent is typed on the dashboard's Mine tab (Iter 6)
+
+congress:                      # congressional trades: context only, never a signal
+  freshness_a_max_days: 14     # tier A: traded at most this many days ago
+  freshness_b_max_days: 30     # tier B: up to this many; older is STALE
+
+broker:
+  connect_timeout_s: 30        # give up connecting after this; the cycle then fails
+  read_timeout_s: 60           # limit for reading the whole portfolio
+
+sec:
+  contact_email: "you@example.com"  # REPLACE, or nothing loads: the SEC gets it with every request
+  max_requests_per_s: 5        # the SEC allows 10; a value above 10 is refused
+
+prices:                        # the free price source (Tiingo), for companies that no longer trade
+  plan: starter                # the free plan: 50 an hour, 1,000 a day, 500 symbols a month;
+                               # `power` only while the paid plan is paid for (t25). A limit can be
+                               # set lower: max_requests_per_hour, max_requests_per_day,
+                               # max_symbols_per_month; a higher one is refused
+
+sources:                       # the daily collection's sources; one switched off needs a reason
+  sec: {enabled: true}
+  house: {enabled: true}
+  senate:                      # off: it refuses automated access (t02); on again needs a new proof
+    enabled: false
+    reason: "403 Access Denied from the Senate's CDN, even for www.senate.gov, from two networks (t02, 2026-10-12)"
+  broker: {enabled: true}
+  prices: {enabled: true}
+  # earnings: off while ALPHAVANTAGE_API_KEY is not set, with that reason; on once it is (Iter 6)
+
+sheets:                        # the dashboard's tabs by id — the gid in a tab's address; set at deployment
+  positions_tab_id: null
+  congress_tab_id: null
+  scorecard_tab_id: null
+  log_tab_id: null
+  calendar_tab_id: null
+  mine_tab_id: null            # the user's own tab: the agent reads its percent column only
+
+paths:
+  state_db: "data/state.db"
+  disclosures_db: "data/disclosures.db"   # filings, prices, checks, verdicts (Iter 4)
+  archive_dir: "data/archive"             # original congressional documents, kept for good
+  logs_dir: "logs"

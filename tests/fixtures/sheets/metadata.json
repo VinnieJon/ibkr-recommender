@@ -1,0 +1,77 @@
+{
+  "note": "the tabs' ids, titles and sizes",
+  "request": {
+    "method": "GET",
+    "path": "/v4/spreadsheets/SPREADSHEET_ID",
+    "query": {},
+    "params": {
+      "fields": "sheets.properties(sheetId,title,gridProperties(rowCount,columnCount))"
+    },
+    "json": null
+  },
+  "status": 200,
+  "body": {
+    "sheets": [
+      {
+        "properties": {
+          "sheetId": 101,
+          "title": "Positions",
+          "gridProperties": {
+            "rowCount": 103,
+            "columnCount": 16
+          }
+        }
+      },
+      {
+        "properties": {
+          "sheetId": 106,
+          "title": "Mine",
+          "gridProperties": {
+            "rowCount": 500,
+            "columnCount": 8
+          }
+        }
+      },
+      {
+        "properties": {
+          "sheetId": 105,
+          "title": "Calendar",
+          "gridProperties": {
+            "rowCount": 105,
+            "columnCount": 5
+          }
+        }
+      },
+      {
+        "properties": {
+          "sheetId": 102,
+          "title": "Congress",
+          "gridProperties": {
+            "rowCount": 505,
+            "columnCount": 10
+          }
+        }
+      },
+      {
+        "properties": {
+          "sheetId": 103,
+          "title": "Scorecard",
+          "gridProperties": {
+            "rowCount": 203,
+            "columnCount": 2
+          }
+        }
+      },
+      {
+        "properties": {
+          "sheetId": 104,
+          "title": "Log",
+          "gridProperties": {
+            "rowCount": 502,
+            "columnCount": 6
+          }
+        }
+      }
+    ]
+  }
+}

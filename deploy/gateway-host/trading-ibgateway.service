@@ -1,0 +1,27 @@
+[Unit]
+Description=IB Gateway via IBC (live account, its own user, read-only API)
+After=network-online.target trading-xvfb.service
+Wants=network-online.target
+BindsTo=trading-xvfb.service
+# No start-rate limit: as on the main host, a gateway standing down for another session must
+# keep retrying slowly rather than land in a failed state.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=tagent
+Group=tagent
+Environment=DISPLAY=:99
+Environment=XAUTHORITY=/opt/trading-gateway/.Xauthority
+# -inline is mandatory: without it gatewaystart.sh starts IBC in an xterm and exits 0.
+ExecStart=/opt/trading-gateway/ibc/gatewaystart.sh -inline
+# always, 60 s apart, as on the main host. Each full login asks for a second factor, which
+# trading-totp.service types; it stops after three codes in an hour, so a wrong key cannot lock
+# the user out however often this restarts. Set Restart=no while the credentials are new.
+Restart=always
+RestartSec=60
+# The host runs nothing else, so this only guards the host against a runaway JVM.
+MemoryMax=2G
+
+[Install]
+WantedBy=multi-user.target

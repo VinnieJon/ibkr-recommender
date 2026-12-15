@@ -1,0 +1,39 @@
+[Unit]
+Description=One cycle: the broker read, the stops, the dashboard written (Iter 6, ADR 0015)
+After=network-online.target
+Wants=network-online.target
+# Neither Requires= nor After= the gateway, on purpose: a cycle whose gateway is down fails,
+# records it, and writes the Log tab, which says so (ADR 0008, Iter 6 PRD AC-11).
+
+[Service]
+# Started by trading-cycle.timer, or by hand with `systemctl start` — never `make run` on the host,
+# which would run outside the limits below and beside a timer-started one, two broker clients with
+# one id displacing each other at the gateway.
+Type=oneshot
+User=tagent
+Group=tagent
+WorkingDirectory=/opt/trading-agent/app
+# The command itself, not `make run`: make exits 2 for any failure, and the journal has to tell
+# 1 (the broker could not be read, nothing stored) from 2 (stored, a tab not written).
+ExecStart=/opt/trading-agent/app/.venv/bin/python -m trading_agent.main
+
+# A healthy cycle takes well under a minute; the cycle itself begins no tab after its seventh
+# minute, so this limit only ever stops a hung one, which is recorded and does not hold back the
+# next (PRD AC-13). The next start is at least 30 minutes away.
+TimeoutStartSec=10min
+
+# ADR 0009: a co-tenant on a shared host is bounded. A cycle holds a few holdings, five tabs of
+# rows and the Google client: tens of MB. Swap bounded too, so a runaway cannot take the cushion
+# the other services share.
+MemoryMax=256M
+MemorySwapMax=128M
+
+# The collection unit's walls (its file says why): only the data directory is writable — state.db,
+# the logs; disclosures.db the cycle opens read-only — and the gateway's password and the deploy
+# key cannot be opened by their paths. The Google key in keys/ it must read.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/trading-agent/data
+InaccessiblePaths=-/opt/trading-agent/ibc -/opt/trading-agent/.ssh

@@ -1,0 +1,99 @@
+{
+  "note": "every header row and Mine's first row",
+  "request": {
+    "method": "GET",
+    "path": "/v4/spreadsheets/SPREADSHEET_ID/values:batchGet",
+    "query": {},
+    "params": {
+      "majorDimension": "ROWS",
+      "valueRenderOption": "UNFORMATTED_VALUE",
+      "ranges": [
+        "'Positions'!A3:P3",
+        "'Scorecard'!A3:B3",
+        "'Log'!A2:F2",
+        "'Calendar'!A5:E5",
+        "'Mine'!1:1"
+      ]
+    },
+    "json": null
+  },
+  "status": 200,
+  "body": {
+    "spreadsheetId": "SPREADSHEET_ID",
+    "valueRanges": [
+      {
+        "range": "Positions!A3:P3",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Symbol",
+            "Flag",
+            "Dist%",
+            "Last",
+            "Price at",
+            "Rec Stop",
+            "Peak",
+            "Trail %",
+            "Qty",
+            "Earnings",
+            "Price note",
+            "Avg Cost",
+            "P&L $",
+            "P&L %",
+            "Note",
+            "template v1"
+          ]
+        ]
+      },
+      {
+        "range": "Scorecard!A3:B3",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Scorecard",
+            "template v1"
+          ]
+        ]
+      },
+      {
+        "range": "Log!A2:F2",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Time",
+            "Process",
+            "Level",
+            "Event",
+            "Detail",
+            "template v1"
+          ]
+        ]
+      },
+      {
+        "range": "Calendar!A5:E5",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Symbol",
+            "Next earnings",
+            "Days",
+            "Time",
+            "template v1"
+          ]
+        ]
+      },
+      {
+        "range": "Mine!A1:H1",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Symbol",
+            "Avg Cost",
+            "Trail %",
+            "Note"
+          ]
+        ]
+      }
+    ]
+  }
+}

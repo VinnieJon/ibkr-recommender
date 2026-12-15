@@ -1,0 +1,20 @@
+{
+  "note": "the tabs asked of a spreadsheet that does not exist",
+  "request": {
+    "method": "GET",
+    "path": "/v4/spreadsheets/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "query": {},
+    "params": {
+      "fields": "sheets.properties(sheetId,title,gridProperties(rowCount,columnCount))"
+    },
+    "json": null
+  },
+  "status": 404,
+  "body": {
+    "error": {
+      "code": 404,
+      "message": "Requested entity was not found.",
+      "status": "NOT_FOUND"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+[Unit]
+Description=Daily collection: insider filings, prices, earnings dates (ADR 0011)
+After=network-online.target
+Wants=network-online.target
+# Neither Requires= nor After= the gateway, on purpose: a collection whose gateway is down
+# still collects filings, and records the broker's step as failed (sad.md §7).
+
+[Service]
+# Started by trading-collect.timer, or by hand with `systemctl start` — never `make collect` on
+# the host, which would run outside the limits below and beside a timer-started one.
+Type=oneshot
+User=tagent
+Group=tagent
+WorkingDirectory=/opt/trading-agent/app
+# The command itself, not `make collect`: make exits 2 for any failure, and the difference
+# between 1 (a source failed, the rest ran) and 3 (a crash) is what the journal has to show.
+ExecStart=/opt/trading-agent/app/.venv/bin/python -m trading_agent.collect
+
+# A oneshot has no time limit by default, so a hung collection would hold the unit for ever and
+# every later day would be skipped in silence. Under a day, so one the timer started is stopped —
+# and shows as failed — before the next is due; one started at another hour (a catch-up at boot,
+# a start by hand) can still be running at 03:30, and that day's start is then lost. The first
+# backfill runs for hours (t23). Every step repeats without duplicating, so the next collection
+# continues where a stopped one ended.
+TimeoutStartSec=20h
+
+# ADR 0009: a co-tenant on a shared host is bounded. The first guess, 512M, was killed on the first
+# backfill (t23), working on every purchase since 2016 at once: 1.23 GB then, 0.59 GB once fixed,
+# and about 1 GB expected over the whole collection. The owner chose 1.5 GB on 2026-10-17 (sad.md
+# O5): with the gateway at its own 1.5 GB cap as well, most of the host's memory remains for the
+# rest. At the cap the kernel swaps the collection's own memory rather than killing it — slower,
+# not dead, as ADR 0009 meant the swap to work — but only up to 512M more, so it cannot take the
+# swap the rest of the host shares; past that, oom-kill.
+MemoryMax=1536M
+MemorySwapMax=512M
+
+# It reads documents fetched from the internet — SEC filings and archives — on a host that may be
+# shared with other services. Only its data directory is writable, and the gateway's password, the
+# deploy key and the dashboard's Google key (Iter 6, which the collection never needs), all
+# belonging to the same user, cannot be opened by their paths: a mistake that reads or writes the
+# wrong file stops here. It is no wall against code running inside the process — as tagent it
+# could still reach them through the gateway's /proc entry; that would take a user of its own.
+# "-": a missing path is skipped rather than failing the start.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/trading-agent/data
+InaccessiblePaths=-/opt/trading-agent/ibc -/opt/trading-agent/.ssh -/opt/trading-agent/keys

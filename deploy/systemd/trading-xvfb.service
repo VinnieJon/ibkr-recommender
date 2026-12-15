@@ -1,0 +1,24 @@
+[Unit]
+Description=Virtual X display :99 for IB Gateway
+# IB Gateway is a Java desktop application with no headless mode, so a display is
+# not a convenience here — it is the only way the process can run at all.
+
+[Service]
+Type=simple
+User=tagent
+Group=tagent
+ExecStart=/usr/bin/Xvfb :99 -screen 0 1280x1024x24 -nolisten tcp
+Restart=on-failure
+RestartSec=5
+# direct, not the default normal: a crash would otherwise pass through inactive,
+# BindsTo= would stop the gateway, and nothing starts it again when the display
+# returns — Restart= does not apply to a stop systemd itself ordered. With direct
+# the gateway just loses its display, exits non-zero and restarts after its own
+# 60 s. Not Upholds= on this unit: that would also undo a manual stop of the
+# gateway, which the lockout procedure in docs/runbook.md depends on. systemd 254+.
+RestartMode=direct
+# -nolisten tcp keeps the display on a local socket. It is not a network service
+# and must never become one: the firewall does not cover X's TCP port.
+
+[Install]
+WantedBy=multi-user.target
